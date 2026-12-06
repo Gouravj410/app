@@ -101,3 +101,59 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+user_problem_statement: "DURGA emergency response web app (React + FastAPI + MongoDB, Emergent-managed Clerk Google sign-in). Current task: immediate end-to-end verification of the core web-to-backend SOS workflow only (no new features, no redesign); fix only blockers in this flow; explicitly flag anything simulated."
+
+backend:
+  - task: "Environment restore (blocker)"
+    implemented: true
+    working: true
+    file: "backend/.env, frontend/.env"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Workspace came back without .env files and with an empty DB. Recreated backend/.env (MONGO_URL, DB_NAME, CORS, SOS_RADIUS_KM=1, LOCATION_FRESHNESS_MINUTES=5, MAX_RESPONDERS=5, PIN_MAX_ATTEMPTS=5, NEW VAPID keys), frontend/.env (REACT_APP_BACKEND_URL), re-ran clerk_init (Google only). Clerk app is new, so test users Asha/Ravi were re-created. /api/clerk/config enabled, /api/push/config webpush ready, /api/me 401 without token, 200 with token."
+  - task: "Core SOS workflow E2E (location, eligibility, incident, ack)"
+    implemented: true
+    working: "NA"
+    file: "backend/server.py (find_eligible L226, dispatch L280, create_incident L514, acknowledge L582)"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Needs full verification after environment restore."
+
+frontend:
+  - task: "Core SOS workflow UI (sign-in, PIN, responder share location, SOS, incoming alert, acknowledge)"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/pages/Home.jsx, Responder.jsx, IncidentPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Needs full verification after environment restore."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.1"
+  test_sequence: 2
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "Core SOS workflow E2E (location, eligibility, incident, ack)"
+    - "Core SOS workflow UI (sign-in, PIN, responder share location, SOS, incoming alert, acknowledge)"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Environment restored. Please run the E2E verification described in the task brief. Do not add features. Report honestly; flag simulated parts."
