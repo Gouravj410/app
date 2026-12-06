@@ -27,6 +27,10 @@ See original statement: auth, location, eligibility engine, incidents, 5 screens
 - Incident page (stepper, coordinates, maps/directions, recipients, attempt log, timeline), acknowledge, cancel/resolve with PIN, history
 - Testing: iteration_1 — backend 30/30, all requested frontend flows pass
 
+## Verification (2026-12-06, iteration_2)
+- Environment restored (missing .env files, empty DB): backend/.env + frontend/.env recreated, NEW VAPID keys generated (old browser subscriptions invalid), Clerk re-provisioned (new Clerk app; test users re-created)
+- E2E web-to-backend SOS flow: all 8 checks pass. Simulated in test: synthetic web-push devices, emulated geolocation, Clerk ticket sign-in. Real push delivery still unverified.
+
 ## Prioritized backlog
 - P0: Provide FCM service account (FCM_SERVICE_ACCOUNT_JSON) + Android app with FCM token registration; set real VAPID_SUBJECT contact email
 - P1: Feedback toast on "Search again" with no new responders; stepper label truncation at 390 px; wider PIN dialog margins on mobile; staleness flag for old SOS fixes
