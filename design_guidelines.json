@@ -1,0 +1,194 @@
+{
+  "name": "DURGA",
+  "description": "Community-assisted emergency response network; Indian mobile-first web app converted to native Android",
+  "build_now": "Build the core SOS-to-responder loop: Google sign-in with 4-digit PIN setup, 1-tap SOS trigger with GPS capture, responder dashboard with availability toggle, location beacon, web push registration, and real-time incident acknowledge/cancel workflow.",
+  "tokens": {
+    "colors": {
+      "primary": "#DC2626",
+      "on-primary": "#FFFFFF",
+      "primary-container": "#FEF2F2",
+      "on-primary-container": "#991B1B",
+      "background": "#0B132B",
+      "surface": "#111D3B",
+      "surface-container": "#18274C",
+      "on-surface": "#F8FAFC",
+      "on-surface-variant": "#94A3B8",
+      "outline": "#475569",
+      "outline-variant": "#1E293B",
+      "error": "#EF4444",
+      "on-error": "#FFFFFF",
+      "error-container": "#450A0A",
+      "on-error-container": "#FCA5A5",
+      "success-container": "#064E3B",
+      "on-success-container": "#6EE7B7",
+      "warning-container": "#78350F",
+      "on-warning-container": "#FCD34D",
+      "info-container": "#1E3A8A",
+      "on-info-container": "#93C5FD",
+      "chart-1": "#DC2626",
+      "chart-2": "#2563EB",
+      "chart-3": "#10B981",
+      "chart-4": "#F59E0B"
+    },
+    "typography": {
+      "headline-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "24px",
+        "fontWeight": 600,
+        "lineHeight": 1.25
+      },
+      "headline-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "18px",
+        "fontWeight": 600,
+        "lineHeight": 1.35
+      },
+      "body-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.5
+      },
+      "label-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "label-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "12px",
+        "fontWeight": 500,
+        "lineHeight": 1.4
+      },
+      "number-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "28px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "fontFeature": "tnum"
+      },
+      "body-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": 1.6
+      },
+      "display-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "36px",
+        "fontWeight": 700,
+        "lineHeight": 1.15
+      }
+    },
+    "rounded": {
+      "sm": "6px",
+      "md": "10px",
+      "lg": "16px",
+      "full": "9999px"
+    },
+    "spacing": {
+      "base": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "control": "48px",
+      "row": "52px",
+      "content-max": "640px"
+    },
+    "components": {
+      "button-primary": {
+        "backgroundColor": "{colors.primary}",
+        "textColor": "{colors.on-primary}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "button-secondary": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "input": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}",
+        "height": "{spacing.control}"
+      },
+      "nav-item-active": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface}",
+        "rounded": "{rounded.md}"
+      },
+      "table-header": {
+        "backgroundColor": "{colors.surface-container}",
+        "textColor": "{colors.on-surface-variant}",
+        "height": "40px"
+      },
+      "table-row": {
+        "backgroundColor": "{colors.surface}",
+        "textColor": "{colors.on-surface}",
+        "height": "{spacing.row}"
+      },
+      "badge-status": {
+        "backgroundColor": "{colors.success-container}",
+        "textColor": "{colors.on-success-container}",
+        "rounded": "{rounded.full}"
+      }
+    }
+  },
+  "guidelines": {
+    "overview": [
+      "Category: emergency response; sub-category: community-assisted emergency alert network (India).",
+      "Users and usage: citizens in acute distress triggering 1-tap SOS on mobile web; verified community responders receiving proximity alerts with live GPS distance and acknowledging within minutes.",
+      "What suits it: mobile-first single column (max 640px centered on desktop), restrained high-contrast dark navy (#0B132B) with vivid emergency red (#DC2626) accents, large 48px+ touch targets for trembling hands, 5-second polling updates, calm decisive tone.",
+      "Concept: Guardian beacon. High-visibility status badges, radar-pulse distress button, cryptographic cancellation PIN protection.",
+      "User choices: restrained dark navy/white/red emergency-accent design, Google sign-in, 4-digit cancellation PIN, real browser push subscription, no fake UI, 2-hour build scope.",
+      "This design is deliberate: dark navy shell cuts glare at night, crimson signals urgent distress, amber/emerald communicate dispatch stages clearly."
+    ],
+    "colors": [
+      "Dark navy primary background (#0B132B), deep navy cards (#111D3B), outline (#475569), emergency red (#DC2626) for SOS action and alert pings.",
+      "The primary red marks the SOS trigger, active alarm banner, and danger cancellation modals; emerald (#10B981) marks confirmed responder acknowledgements and active availability.",
+      "Statuses: CREATED (info blue #1E3A8A / #93C5FD), ALERTING (warning amber #78350F / #FCD34D), ACKNOWLEDGED (success emerald #064E3B / #6EE7B7), RESOLVED (neutral slate #1E293B / #94A3B8), CANCELLED (error red #450A0A / #FCA5A5)."
+    ],
+    "typography": [
+      "Plus Jakarta Sans from Google Fonts for high legibility under high cognitive load and mobile screens.",
+      "Labels 12px uppercase in on-surface-variant. Lat/long, distance (km/m), elapsed timers and PIN entry strictly in tabular figures (tnum)."
+    ],
+    "layout": [
+      "Navigation: fixed top bar with brand mark, user role switch (SOS / Responder), and network connection badge; sticky bottom navigation for Quick SOS, Responder View, and Incident History.",
+      "Mobile container max-width 640px centered; 16px page gutters, 48px minimum touch heights, strict one-handed accessibility.",
+      "Breakpoints: phone default under 640px; desktop centers the phone viewport frame with subtle backdrop."
+    ],
+    "elevation_and_depth": [
+      "Flat high-contrast dark surfaces with 1px outline-variant (#1E293B) borders; glowing drop-shadow reserved exclusively for the active SOS beacon button."
+    ],
+    "shapes": [
+      "10px corners for actionable cards and control buttons; 16px for distress dialogs; 9999px fully round for the center SOS button and status chips."
+    ],
+    "components": [
+      "SOS Beacon Button: 180px circular button with concentric crimson pulse ring, clear 'HOLD TO SEND SOS' or 'TAP SOS' prompt, immediate GPS fix indication.",
+      "Responder Availability Card: quick toggle switch with real GPS accuracy readout (e.g., 'Accurate to 8m, updated 1m ago'), opt-in toggle, and Web Push registration button.",
+      "Incident Progress Stepper: 5-step visual tracking pill chain (Created -> Alerting -> Acknowledged -> Resolved/Cancelled).",
+      "Responder Dispatch Roster: list of notified community responders with approximate distance in meters/kilometers and response timestamp.",
+      "PIN Security Modal: numeric keypad / 4-box masked input for secure cancellation verification with SHA-256 validation."
+    ],
+    "dos_and_donts": [
+      "Do: Show clear GPS permission diagnostic states (Granted, Denied, Prompt); show exact responder distance in meters; allow immediate fallback phone emergency call (112 India).",
+      "Don't: No complex graphs, no decorative animations, no fake simulated delivery messages, no beige backgrounds, no tiny tap targets under 44px."
+    ]
+  },
+  "screens": [
+    "In build order; screen 1 is what the main user sees after signing in.",
+    "1. `/` Emergency SOS Home: citizen in distress; answers 'Am I safe and can I send an SOS immediately?'; GPS lock banner, huge circular SOS trigger, emergency 112 quick call, active alert status card; main action 'TAP FOR SOS'.",
+    "2. `/incident/:id` Active Incident Screen: incident originator and notified responders; answers 'Who is responding and where are they?'; live status stepper, GPS coordinate card with Google Maps link, dispatched responders list with real-time distance and acknowledge badges, resolve button, cancel with PIN dialog; main action 'Acknowledge Emergency' (for responders) or 'Cancel with PIN' (for victim).",
+    "3. `/responder` Responder Dashboard: opted-in community volunteer; answers 'Are there emergencies near me and is my beacon live?'; responder toggle (Active/Offline), live GPS beacon updater, browser push notification permission button, incoming incident queue sorted by distance; main action 'Accept & Navigate'.",
+    "4. `/history` Incident History: user or responder; answers 'What incidents have I raised or responded to?'; list of previous incidents with timestamp (DD/MM/YYYY hh:mm A), status pill, coordinates, responder tally; main action 'View Incident Details'.",
+    "5. `/login` Authentication & Onboarding: new or returning user; answers 'Sign in securely and set my emergency PIN'; Google Sign-In button, demo role quick-switch, 4-digit cancellation PIN setup; main action 'Enter DURGA Network'."
+  ],
+  "first_run": [
+    "Demo data: 3 pre-seeded nearby responders in Bengaluru/Delhi (Priya Sharma - 450m away, Rahul Verma - 820m away, Dr. Ananya Iyer - 1.2km away), 1 sample past incident resolved 2 hours ago; currency INR (if applicable), phone format +91 XXXXX XXXXX.",
+    "The sign-in page allows fast 1-click Google sign-in demo and 4-digit PIN setup (e.g. 1234) for smooth testing within the 2-hour prototype window."
+  ]
+}
