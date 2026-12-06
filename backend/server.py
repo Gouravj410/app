@@ -153,7 +153,10 @@ async def current_user(auth: dict = Depends(require_user)) -> dict:
     uid = auth["user_id"]
     user = await db.users.find_one({"user_id": uid}, {"_id": 0})
     if user is None:
-        profile = await run_in_threadpool(_clerk_profile, uid)
+        try:
+            profile = await run_in_threadpool(_clerk_profile, uid)
+        except requests.RequestException:
+            raise HTTPException(503, "Could not reach the sign-in service. Please try again.")
         user = await db.users.find_one_and_update(
             {"user_id": uid},
             {"$setOnInsert": {"user_id": uid, **profile, "pin_hash": None, "pin_failed_attempts": 0,
@@ -461,6 +464,10 @@ async def register_device(body: DeviceIn, user: dict = Depends(current_user)):
         token = notifications.validate_token(body.platform, body.provider, body.token)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
+    owned = await db.devices.find_one({"platform": body.platform, "device_id": body.device_id},
+                                      {"_id": 0, "user_id": 1, "token": 1})
+    if owned and owned["user_id"] != user["user_id"] and owned["token"] != token:
+        raise HTTPException(409, "This device id is registered to another account")
     t = now()
     await db.devices.update_many(
         {"token": token, "$or": [{"device_id": {"$ne": body.device_id}}, {"platform": {"$ne": body.platform}}]},

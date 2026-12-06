@@ -1,0 +1,39 @@
+{
+  "summary": "Full backend + frontend E2E test of DURGA. Backend: 30/30 pytest cases pass (auth 401/200 + user creation from Clerk, PIN set/change/422/hash, responder opt-in/availability/reasons, location 409/clamp, device provider/platform validation + token hiding + deactivate + FCM not counted, eligibility positive & all negatives (>1 km, stale via Mongo, availability off, no device, originator), nearest-first ordering, incident ALERTING/CREATED + dispatch_rounds, honest FAILED attempts (example.com -> HTTP 405 kept active; fcm.googleapis.com fake -> HTTP 410 -> device deactivated), existing:true, access control 404 for third user, responder view hides originator_id/responder ids, ack/cancel/resolve/realert permissions, 409 on closed, PIN lock 4x403 then 423 with reset, assigned/history roles & counts). Frontend (Clerk ticket sign-in, Playwright geolocation): PIN setup + mismatch error, responder dashboard switches/share location (Fresh badge)/readiness/header chip 'Responder on', device registration status after API registration, SOS countdown 3->2 + abort, SOS -> /incident/:id ALERTING with recipients/attempt lines, responder sees assigned-incident within poll, ack from list and from incident page, originator updates to ACKNOWLEDGED within ~2-6 s, responder resolve -> both sides RESOLVED, cancel dialog wrong PIN error then correct PIN -> CANCELLED, geolocation denied -> sos-error, no-responders card + realert, history items/status, mobile 390px no horizontal overflow and bottom nav works. No functional bugs found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/devices", "issue": "Upsert keyed only on (platform, device_id) and overwrites user_id: any signed-in user who knows/guesses another user's device_id can take over that device record (re-assigning it and replacing its token), silently removing the victim's alert capability. Reject or scope when the existing record belongs to a different user."},
+      {"endpoint": "GET /api/me (first call)", "issue": "_clerk_profile uses raise_for_status without handling; a Clerk API hiccup on first login yields a bare 500 instead of a meaningful 502/503."},
+      {"endpoint": "POST /api/incidents", "issue": "captured_at is only clamped for the future; an arbitrarily old fix is accepted for an SOS without any staleness flag (frontend always captures a fresh fix, so low impact)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AlertDevice enable", "issue": "In headless Chromium with notifications granted, clicking enable-alerts-btn produced no toast and no status change after 5 s (promise appears to hang in serviceWorker.ready / pushManager.subscribe). Expected headless limitation, but there is no timeout/feedback if subscription hangs on a real browser. Consider a timeout with an error toast.", "selector": "[data-testid='enable-alerts-btn']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Incident page mobile (390px)", "issues": ["Status stepper label 'ACKNOWLEDGED' truncates to 'ACKNOWLEDG…'", "Cancel/resolve PIN dialog has only ~4px side margins on mobile"]},
+      {"screen": "Incident page (no responders)", "issues": ["'Search again' with no new result gives no toast/feedback; timeline just repeats identical 'No eligible responder within 1 km' lines"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_durga_api.py", "/app/backend/tests/conftest.py", "/app/backend/tests/make_tickets.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional hardening: POST /api/devices should not reassign a device record owned by another user",
+    "Optional: handle Clerk profile fetch failure in current_user with 502/503",
+    "Optional UX: timeout + error toast for web push subscription; feedback toast on 'Search again' with no new responders; avoid stepper label truncation on mobile"
+  ],
+  "critical_code_review_comments": [
+    "Device takeover via shared device_id across users (register_device upsert overwrites user_id)",
+    "find_eligible does not exclude responders who currently have their own active SOS (minor product consideration)",
+    "check_pin increments are atomic but concurrent wrong attempts can exceed PIN_MAX_ATTEMPTS by a request before lock is set (negligible)",
+    "server.py is 677 lines - close to the 700-line split threshold; consider splitting incidents/devices routers"
+  ],
+  "updated_files": ["/app/backend/tests/conftest.py", "/app/backend/tests/test_durga_api.py", "/app/backend/tests/make_tickets.py"],
+  "success_rate": {"backend": "100% (30/30)", "frontend": "100% of requested flows (push enable only verifiable via API fallback)"},
+  "seed_data_creation": "None kept. Temporary Clerk users (TEST_Third, TEST_Locker, TEST_UiUser) and their Mongo docs, all test incidents/recipients/attempts and test devices were deleted by id. Ravi's responder location restored to the pre-test snapshot. Asha/Ravi PIN counters at 0, no lock. Ravi still has no active device (as before testing).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run backend tests serially: `cd /app/backend/tests && python -m pytest test_durga_api.py -n 0`. conftest mints Clerk session tokens via CLERK_SECRET_KEY (refreshes every 40 s), uses a random isolated coordinate per run, creates/deletes TEST_ Clerk users, and restores Ravi's responder state. For UI sign-in, `python make_tickets.py [new]` prints single-use sign-in tickets (asha/ravi/new user); open /sign-in?__clerk_ticket=<t>. Two users in one browser_automation run via page.context.browser.new_context(geolocation=..., permissions=['geolocation']). Register a web device for Ravi from the page with fetch('/api/devices') + window.Clerk.session.getToken() using localStorage durga_device_id and a PushSubscription JSON whose endpoint is https://example.com/... (stays active, attempt FAILED 405)."
+}

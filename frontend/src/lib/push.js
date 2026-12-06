@@ -24,6 +24,9 @@ function urlB64ToUint8Array(b64) {
   return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
 }
 
+const withTimeout = (promise, ms, message) =>
+  Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(message)), ms))]);
+
 export async function subscribeWebPush(vapidPublicKey) {
   const permission = await Notification.requestPermission();
   if (permission !== "granted") {
@@ -34,13 +37,14 @@ export async function subscribeWebPush(vapidPublicKey) {
     );
   }
   const reg = await navigator.serviceWorker.register("/sw.js");
-  await navigator.serviceWorker.ready;
+  await withTimeout(navigator.serviceWorker.ready, 15000, "The alert service worker did not start. Reload and try again.");
   let sub = await reg.pushManager.getSubscription();
   if (!sub) {
-    sub = await reg.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlB64ToUint8Array(vapidPublicKey),
-    });
+    sub = await withTimeout(
+      reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(vapidPublicKey) }),
+      20000,
+      "The browser's push service did not respond. Check your connection and try again.",
+    );
   }
   return JSON.stringify(sub.toJSON());
 }
