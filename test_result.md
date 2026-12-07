@@ -159,3 +159,30 @@ agent_communication:
       message: "Environment restored. Please run the E2E verification described in the task brief. Do not add features. Report honestly; flag simulated parts."
     - agent: "testing"
       message: "iteration_2: all 8 E2E checks PASS (access, location stored, one incident, distance 459 m vs Vincenty 458.22 m, 4 exclusions, originator excluded, responder sees incident via polling, ack -> ACKNOWLEDGED in ~3.6 s on originator screen). Simulated: synthetic web-push devices (push FAILED 405, delivery not verified), Playwright-emulated geolocation, Clerk ticket sign-in instead of Google OAuth."
+
+  - task: "Responders cannot resolve incidents (only originator, with PIN)"
+    implemented: true
+    working: true
+    file: "backend/server.py (resolve_incident L622), frontend/src/components/incident/IncidentActions.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Changed resolve_incident to 403 for any non-originator (even with PIN); only originator-with-PIN resolves. Removed the responder 'Mark resolved' button from IncidentActions (acked responders now see a 'You're responding' badge + note that only the originator can close). Verified: API responder resolve -> 403 (no-pin and with-pin), originator resolve -> RESOLVED; UI responder-resolve-btn count 0; backend suite 30/30 serial."
+  - task: "UI polish (dark look) — SOS home, Responder, Incident detail, Sign-in/PIN"
+    implemented: true
+    working: true
+    file: "frontend/src/index.css, components/home/SosButton.jsx, pages/Home.jsx, components/AppShell.jsx, pages/PinSetup.jsx, pages/AuthPage.jsx, components/responder/*, components/incident/*"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Kept dark navy+red palette. Added background radial depth, animated SOS pulse ring + gradient SOS button, softer elevated rounded-2xl cards, themed scrollbars, nav active pill, icon-badge feature chips on sign-in, carded PIN screen, glowing current step in stepper. Verified via screenshots on all 4 target screens. Lint clean."
+
+agent_communication:
+    - agent: "main"
+      message: "Follow-up change done: responders can no longer resolve/cancel (only the originator with PIN), and the dark UI was polished across the SOS home, Responder, incident detail and sign-in/PIN screens. READMEs rewritten to describe the DURGA product. Verified by API checks, UI screenshots and the full backend suite (30/30)."

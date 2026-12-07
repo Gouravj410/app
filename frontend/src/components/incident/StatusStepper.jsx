@@ -9,7 +9,7 @@ export const StatusStepper = ({ status, timeline }) => {
       {steps.map((s) => {
         const done = reached.has(s) || s === status;
         const current = s === status;
-        const color = s === "CANCELLED" ? "bg-[#EF4444]" : current ? "bg-primary" : done ? "bg-[#10B981]" : "bg-[#1E293B]";
+        const color = s === "CANCELLED" ? "bg-[#EF4444]" : current ? "bg-primary shadow-[0_0_14px_-1px_rgba(220,38,38,0.8)]" : done ? "bg-[#10B981]" : "bg-[#1E293B]";
         return (
           <li key={s} className="space-y-1.5" data-testid={`step-${s.toLowerCase()}`}>
             <span className={`block h-1.5 rounded-full ${color}`} />

@@ -49,27 +49,31 @@ export default function PinSetup({ me }) {
   return (
     <div className="mx-auto flex min-h-screen max-w-[440px] flex-col justify-center gap-8 px-5 py-10" data-testid="pin-setup-page">
       <Brand />
-      <div className="space-y-3">
-        <KeyRound className="h-8 w-8 text-primary" />
-        <h1 className="text-3xl font-bold">Set your cancellation PIN</h1>
-        <p className="text-base text-muted-foreground">
-          Welcome, {me.name}. This 4-digit PIN is required to cancel or close an SOS you raise, so nobody else can
-          silence your alert. It is stored only as a secure hash.
-        </p>
+      <div className="panel space-y-5">
+        <div className="space-y-3">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary/15 text-primary">
+            <KeyRound className="h-6 w-6" />
+          </span>
+          <h1 className="text-3xl font-bold">Set your cancellation PIN</h1>
+          <p className="text-base text-muted-foreground">
+            Welcome, {me.name}. This 4-digit PIN is required to cancel or close an SOS you raise, so nobody else can
+            silence your alert. It is stored only as a secure hash.
+          </p>
+        </div>
+        <form onSubmit={submit} className="space-y-5">
+          <PinField label="New PIN" value={pin} onChange={setPin} testid="pin-setup-input" />
+          <PinField label="Confirm PIN" value={confirm} onChange={setConfirm} testid="pin-setup-confirm-input" />
+          {error && <p className="text-sm text-[#FCA5A5]" data-testid="pin-setup-error">{error}</p>}
+          <Button
+            type="submit"
+            disabled={pin.length !== 4 || confirm.length !== 4 || busy}
+            className="h-12 w-full text-base font-semibold"
+            data-testid="pin-setup-submit-btn"
+          >
+            {busy ? "Saving…" : "Save PIN and continue"}
+          </Button>
+        </form>
       </div>
-      <form onSubmit={submit} className="space-y-5">
-        <PinField label="New PIN" value={pin} onChange={setPin} testid="pin-setup-input" />
-        <PinField label="Confirm PIN" value={confirm} onChange={setConfirm} testid="pin-setup-confirm-input" />
-        {error && <p className="text-sm text-[#FCA5A5]" data-testid="pin-setup-error">{error}</p>}
-        <Button
-          type="submit"
-          disabled={pin.length !== 4 || confirm.length !== 4 || busy}
-          className="h-12 w-full text-base font-semibold"
-          data-testid="pin-setup-submit-btn"
-        >
-          {busy ? "Saving…" : "Save PIN and continue"}
-        </Button>
-      </form>
     </div>
   );
 }

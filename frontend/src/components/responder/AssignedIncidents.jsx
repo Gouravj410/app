@@ -11,7 +11,7 @@ const AssignedCard = ({ item, onAck, acking }) => {
   const { incident, my_recipient: rec } = item;
   const acked = rec.status === "ACKNOWLEDGED";
   return (
-    <article className="rounded-[10px] border border-primary/50 bg-[#1F1430] p-4" data-testid={`assigned-incident-${incident.id}`}>
+    <article className="rounded-2xl border border-primary/50 bg-gradient-to-b from-[#1F1430] to-[#190F28] p-4 shadow-[0_18px_40px_-30px_rgba(220,38,38,0.7)]" data-testid={`assigned-incident-${incident.id}`}>
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 font-semibold">
           <Siren className="h-5 w-5 text-primary" /> SOS from {incident.originator_name}
@@ -23,20 +23,20 @@ const AssignedCard = ({ item, onAck, acking }) => {
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {acked ? (
-          <span className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#064E3B] font-semibold text-[#6EE7B7]" data-testid={`assigned-acked-${incident.id}`}>
+          <span className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#064E3B] font-semibold text-[#6EE7B7]" data-testid={`assigned-acked-${incident.id}`}>
             <Check className="h-5 w-5" /> You're responding
           </span>
         ) : (
           <Button
             onClick={() => onAck(incident.id)}
             disabled={acking}
-            className="h-12 bg-[#10B981] font-semibold text-[#04261C] hover:bg-[#34D399]"
+            className="h-12 rounded-xl bg-gradient-to-b from-[#34D399] to-[#10B981] font-semibold text-[#04261C] hover:from-[#6EE7B7] hover:to-[#34D399]"
             data-testid={`assigned-ack-btn-${incident.id}`}
           >
             Acknowledge
           </Button>
         )}
-        <Button asChild variant="secondary" className="h-12 font-semibold">
+        <Button asChild variant="secondary" className="h-12 rounded-xl font-semibold">
           <Link to={`/incident/${incident.id}`} data-testid={`assigned-view-btn-${incident.id}`}>View & navigate</Link>
         </Button>
       </div>

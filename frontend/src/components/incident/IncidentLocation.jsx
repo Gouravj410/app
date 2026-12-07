@@ -20,7 +20,7 @@ export const IncidentLocation = ({ location, showDirections }) => {
           target="_blank"
           rel="noreferrer"
           data-testid="incident-map-link"
-          className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-secondary font-semibold hover:bg-accent"
+          className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-secondary font-semibold transition-colors hover:bg-accent"
         >
           <ExternalLink className="h-4 w-4" /> Open in Maps
         </a>
@@ -30,7 +30,7 @@ export const IncidentLocation = ({ location, showDirections }) => {
             target="_blank"
             rel="noreferrer"
             data-testid="incident-directions-link"
-            className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#1E3A8A] font-semibold text-[#DBEAFE] hover:bg-[#1D4ED8]"
+            className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#1E3A8A] font-semibold text-[#DBEAFE] transition-colors hover:bg-[#1D4ED8]"
           >
             <Navigation className="h-4 w-4" /> Directions
           </a>

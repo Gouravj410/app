@@ -620,23 +620,18 @@ async def cancel_incident(incident_id: str, body: PinBody, user: dict = Depends(
 
 
 @api_router.post("/incidents/{incident_id}/resolve", tags=["incidents"],
-                 summary="Mark resolved: originator with PIN, or an acknowledging responder")
+                 summary="Originator marks their SOS resolved with their 4-digit PIN (responders cannot)")
 async def resolve_incident(incident_id: str, body: ResolveBody, user: dict = Depends(current_user)):
     uid = user["user_id"]
     inc = await incident_for(incident_id, uid)
+    if inc["originator_id"] != uid:
+        raise HTTPException(403, "Only the person who raised this SOS can resolve it")
     if inc["status"] not in ACTIVE:
         raise HTTPException(409, "This incident is already closed")
-    if inc["originator_id"] == uid:
-        if not body.pin:
-            raise HTTPException(400, "Enter your PIN to resolve")
-        await check_pin(user, body.pin)
-        note = "Resolved by the person who raised the SOS (PIN verified)"
-    else:
-        rec = await db.incident_recipients.find_one({"incident_id": incident_id, "responder_id": uid})
-        if rec["status"] != "ACKNOWLEDGED":
-            raise HTTPException(403, "Acknowledge the incident before resolving it")
-        note = f"Resolved by responder {rec['responder_name']}"
-    await close_incident(incident_id, "RESOLVED", note)
+    if not body.pin:
+        raise HTTPException(400, "Enter your PIN to resolve")
+    await check_pin(user, body.pin)
+    await close_incident(incident_id, "RESOLVED", "Resolved by the person who raised the SOS (PIN verified)")
     return await incident_view(incident_id, uid)
 
 

@@ -228,14 +228,18 @@ class TestIncidents:
         assert asha.post(f"/incidents/{iid}/cancel", json={"pin": "1234"}).status_code == 409
         assert all(x["incident"]["id"] != iid for x in ravi.get("/incidents/assigned").json())
 
-    def test_07_responder_resolve(self, asha, ravi, tracker, base_point):
+    def test_07_responder_cannot_resolve(self, asha, ravi, tracker, base_point):
         lat, lng = base_point
         make_ready(ravi, tracker, lat + 0.0034, lng)
         v = sos(asha, tracker, lat, lng).json()
         iid = v["incident"]["id"]
         assert v["incident"]["status"] == "ALERTING"
         ravi.post(f"/incidents/{iid}/acknowledge")
-        assert ravi.post(f"/incidents/{iid}/resolve", json={}).json()["incident"]["status"] == "RESOLVED"
+        for body in ({}, {"pin": "1234"}):
+            r = ravi.post(f"/incidents/{iid}/resolve", json=body)
+            assert r.status_code == 403 and "Only the person who raised" in r.json()["detail"]
+        assert asha.get(f"/incidents/{iid}").json()["incident"]["status"] == "ACKNOWLEDGED"
+        assert asha.post(f"/incidents/{iid}/resolve", json={"pin": "1234"}).json()["incident"]["status"] == "RESOLVED"
 
     def test_08_originator_resolve_needs_pin(self, asha, tracker, base_point):
         lat, lng = base_point

@@ -11,7 +11,7 @@ const POINTS = [
 export default function AuthPage({ mode }) {
   return (
     <div className="flex min-h-screen">
-      <aside className="hidden w-[44%] flex-col justify-between border-r border-border bg-[#0E1834] p-12 lg:flex">
+      <aside className="hidden w-[44%] flex-col justify-between border-r border-border/80 bg-gradient-to-b from-[#0E1834] to-[#0A1328] p-12 lg:flex">
         <Brand />
         <div className="space-y-8">
           <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
@@ -19,10 +19,13 @@ export default function AuthPage({ mode }) {
             <br />
             than you think.
           </h1>
-          <ul className="space-y-4">
+          <ul className="space-y-3">
             {POINTS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-start gap-3 text-base text-muted-foreground">
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" /> {text}
+              <li key={text} className="flex items-start gap-3 rounded-2xl border border-border/60 bg-card/50 p-4 text-base text-foreground/90">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/15 text-primary">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="pt-1">{text}</span>
               </li>
             ))}
           </ul>

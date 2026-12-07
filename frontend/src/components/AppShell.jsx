@@ -26,7 +26,7 @@ const ResponderChip = ({ responder }) => {
 };
 
 const BottomNav = () => (
-  <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur" data-testid="bottom-nav">
+  <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-background/80 backdrop-blur-lg" data-testid="bottom-nav">
     <div className="mx-auto grid h-16 max-w-[640px] grid-cols-3">
       {NAV.map(({ to, label, icon: Icon, testid }) => (
         <NavLink
@@ -42,7 +42,9 @@ const BottomNav = () => (
         >
           {({ isActive }) => (
             <>
-              <Icon className={`h-5 w-5 ${isActive && to === "/" ? "text-primary" : ""}`} />
+              <span className={`grid h-7 w-7 place-items-center rounded-full transition-colors ${isActive ? "bg-primary/15" : ""}`}>
+                <Icon className={`h-5 w-5 ${isActive ? "text-primary" : ""}`} />
+              </span>
               {label}
             </>
           )}
@@ -55,8 +57,8 @@ const BottomNav = () => (
 export default function AppShell() {
   const { me } = useOutletContext();
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/80 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-[640px] items-center justify-between px-4">
           <Link to="/" data-testid="header-brand-link">
             <Brand compact />

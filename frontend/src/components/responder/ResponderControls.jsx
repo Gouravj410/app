@@ -54,7 +54,7 @@ export const ResponderControls = ({ responder }) => {
 export const Readiness = ({ responder }) => (
   <section
     data-testid="responder-readiness"
-    className={`rounded-[10px] border p-4 ${
+    className={`rounded-2xl border p-4 ${
       responder.eligible ? "border-[#10B981]/40 bg-[#064E3B]/50" : "border-[#F59E0B]/40 bg-[#78350F]/40"
     }`}
   >

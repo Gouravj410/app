@@ -42,7 +42,7 @@ export const ResponderActions = ({ mine, status, act, busy }) => {
       <Button
         onClick={() => act("acknowledge")}
         disabled={busy || !["ALERTING", "ACKNOWLEDGED"].includes(status)}
-        className="h-16 w-full bg-[#10B981] text-lg font-bold text-[#04261C] hover:bg-[#34D399]"
+        className="h-16 w-full rounded-2xl bg-gradient-to-b from-[#34D399] to-[#10B981] text-lg font-bold text-[#04261C] shadow-[0_10px_30px_-10px_rgba(16,185,129,0.6)] transition-transform hover:from-[#6EE7B7] hover:to-[#34D399] active:scale-[0.99]"
         data-testid="responder-acknowledge-btn"
       >
         <Check className="mr-2 h-6 w-6" /> Acknowledge — I'm coming
@@ -50,13 +50,13 @@ export const ResponderActions = ({ mine, status, act, busy }) => {
     );
   }
   return (
-    <section className="grid gap-3 sm:grid-cols-2" data-testid="responder-actions">
-      <span className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-[#064E3B] font-semibold text-[#6EE7B7]" data-testid="responder-acked-badge">
-        <Check className="h-5 w-5" /> You acknowledged
+    <section className="space-y-2" data-testid="responder-actions">
+      <span className="flex h-14 items-center justify-center gap-2 rounded-2xl border border-[#10B981]/30 bg-[#064E3B] text-base font-semibold text-[#6EE7B7]" data-testid="responder-acked-badge">
+        <Check className="h-5 w-5" /> You're responding — the person in distress can see you're coming
       </span>
-      <Button variant="secondary" onClick={() => act("resolve", {})} disabled={busy} className="h-12 font-semibold" data-testid="responder-resolve-btn">
-        Mark resolved
-      </Button>
+      <p className="px-1 text-center text-xs text-muted-foreground" data-testid="responder-resolve-note">
+        Only the person who raised this SOS can close it. Stay with them until they're safe.
+      </p>
     </section>
   );
 };

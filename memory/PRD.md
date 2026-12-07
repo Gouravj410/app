@@ -27,6 +27,12 @@ See original statement: auth, location, eligibility engine, incidents, 5 screens
 - Incident page (stepper, coordinates, maps/directions, recipients, attempt log, timeline), acknowledge, cancel/resolve with PIN, history
 - Testing: iteration_1 — backend 30/30, all requested frontend flows pass
 
+## Change (2026-12-07): responder-resolve removed + UI polish
+- Responders can no longer resolve or cancel; only the originator can, with their PIN (backend 403 for others, 'Mark resolved' button removed from responder view).
+- Dark UI polished (not redesigned) across SOS home, Responder, incident detail, sign-in/PIN: background depth, animated SOS pulse, elevated rounded cards, nav active pill, glowing status step.
+- READMEs (root + frontend) rewritten to describe the built product.
+- Verified: API responder-resolve 403, originator-resolve works, backend suite 30/30 serial, screenshots of all 4 screens.
+
 ## Verification (2026-12-06, iteration_2)
 - Environment restored (missing .env files, empty DB): backend/.env + frontend/.env recreated, NEW VAPID keys generated (old browser subscriptions invalid), Clerk re-provisioned (new Clerk app; test users re-created)
 - E2E web-to-backend SOS flow: all 8 checks pass. Simulated in test: synthetic web-push devices, emulated geolocation, Clerk ticket sign-in. Real push delivery still unverified.

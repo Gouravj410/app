@@ -1,70 +1,40 @@
-# Getting Started with Create React App
+# DURGA — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React (Create React App + CRACO) client for **DURGA**, the community emergency response
+app. See the [root README](../README.md) for the full product overview, the SOS workflow,
+and backend configuration.
 
-## Available Scripts
+## Tech
+- React + React Router
+- Tailwind CSS + shadcn/ui components (`src/components/ui`)
+- TanStack Query for server state
+- Clerk React SDK (Emergent-managed auth, Google sign-in)
 
-In the project directory, you can run:
+## Environment
+`frontend/.env`:
+```
+REACT_APP_BACKEND_URL=<public backend base URL>
+```
+All API calls are made to `${REACT_APP_BACKEND_URL}/api/...`. Never hardcode the URL.
 
-### `npm start`
+## Key screens (`src/pages`)
+- **AuthPage** — sign in / sign up.
+- **PinSetup** — set the 4-digit cancellation PIN on first use.
+- **Home** — the SOS button, live location status and nearby-responder preview.
+- **Responder** — opt-in/availability toggles, location sharing, alert-device setup and
+  incoming SOS alerts.
+- **IncidentPage** — live incident detail. The originator can resolve/cancel (with PIN);
+  a responder can only acknowledge and navigate.
+- **History** — past incidents raised or responded to.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Scripts
+This project runs under supervisor in the Emergent environment. Dependencies are managed
+with **yarn** (do not use npm).
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+yarn install
+sudo supervisorctl restart frontend   # restart the dev server
+```
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The dev server supports hot reload; a restart is only needed after dependency or env
+changes.
